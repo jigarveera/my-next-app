@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`https://my-next-app-three-eta-60.vercel.app/`),
   title: {
     default: "Jigar Veera | Portfolio",
     template: "%s | Jigar Veera"

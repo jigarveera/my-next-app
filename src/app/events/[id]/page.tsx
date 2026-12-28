@@ -27,7 +27,15 @@ export const generateMetadata = async (
             title: event.title,
             description: event.description,
             type: "website",
-            url: url
+            url: url,
+            images: [
+                {
+                    url: "/logo/logo01.avif",
+                    width: 300,
+                    height: 300,
+                    alt: event.title
+                }
+            ]
         },
     };
 };
