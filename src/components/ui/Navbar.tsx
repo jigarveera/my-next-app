@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { usePathname } from 'next/navigation';
 
 const pages = [
@@ -8,11 +9,7 @@ const pages = [
     { id: 3, href:'/events', title: 'Events' },
 ]
 
-const Navbar = () => {
-
-    const pathname = usePathname();
-
-
+const NavLinks = ({ pathname }: { pathname?: string }) => {
     return (
         <nav
         className="flex gap-6">
@@ -32,4 +29,12 @@ const Navbar = () => {
     )
 }
 
-export default Navbar;
+const ActiveNavLinks = () => <NavLinks pathname={usePathname()} />;
+
+export default function Navbar() {
+    return (
+        <Suspense fallback={<NavLinks />}>
+            <ActiveNavLinks />
+        </Suspense>
+    );
+}
