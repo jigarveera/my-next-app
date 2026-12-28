@@ -18,9 +18,17 @@ export const generateMetadata = async (
         };
     }
 
+    const url = `https://my-next-app-three-eta-60.vercel.app/events/${event._id}`
+
     return {
         title: event.title,
-        description: event.description
+        description: event.description,
+        openGraph: {
+            title: event.title,
+            description: event.description,
+            type: "website",
+            url: url
+        },
     };
 };
 
